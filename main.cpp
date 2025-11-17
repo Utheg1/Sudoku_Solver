@@ -3,9 +3,6 @@ using namespace std;
 
 constexpr int SIZE = 9;
 
-// ---------------------------------------------------------
-// Print the Sudoku board exactly like the exam format
-// ---------------------------------------------------------
 void printBoard(int board[SIZE][SIZE]) {
     for (int r = 0; r < SIZE; r++) {
 
@@ -25,9 +22,6 @@ void printBoard(int board[SIZE][SIZE]) {
     cout << "+-------+-------+-------+\n";
 }
 
-// ---------------------------------------------------------
-// Find an empty cell (0). Returns true if found.
-// ---------------------------------------------------------
 bool findEmpty(int board[SIZE][SIZE], int &row, int &col) {
     for (row = 0; row < SIZE; row++)
         for (col = 0; col < SIZE; col++)
@@ -36,20 +30,14 @@ bool findEmpty(int board[SIZE][SIZE], int &row, int &col) {
     return false;
 }
 
-// ---------------------------------------------------------
-// Check if placing num in board[row][col] is valid
-// ---------------------------------------------------------
 bool isSafe(int board[SIZE][SIZE], int row, int col, int num) {
 
-    // Row check
     for (int c = 0; c < SIZE; c++)
         if (board[row][c] == num) return false;
 
-    // Column check
     for (int r = 0; r < SIZE; r++)
         if (board[r][col] == num) return false;
 
-    // 3x3 box
     int boxRow = row - row % 3;
     int boxCol = col - col % 3;
 
@@ -61,15 +49,12 @@ bool isSafe(int board[SIZE][SIZE], int row, int col, int num) {
     return true;
 }
 
-// ---------------------------------------------------------
-// Recursive backtracking Sudoku solver
-// ---------------------------------------------------------
 bool solveSudoku(int board[SIZE][SIZE]) {
 
     int row, col;
 
     if (!findEmpty(board, row, col))
-        return true;   // solved
+        return true;
 
     for (int num = 1; num <= 9; num++) {
 
@@ -79,22 +64,15 @@ bool solveSudoku(int board[SIZE][SIZE]) {
             if (solveSudoku(board))
                 return true;
 
-            board[row][col] = 0;  // undo
+            board[row][col] = 0;
         }
     }
     return false;
 }
 
-// ---------------------------------------------------------
-// Main
-// ---------------------------------------------------------
 int main() {
     cout << "CS-232 Exam: Sudoku Solver\n\n";
 
-    // ---------------------------------------------------------
-    // EXACT unsolved puzzle from your Exam 5 prompt PDF
-    // (Dots in PDF correspond to 0 here)
-    // ---------------------------------------------------------
     int board[SIZE][SIZE] = {
         {0,0,0, 2,6,0, 7,0,1},
         {6,8,0, 0,7,0, 0,9,0},
