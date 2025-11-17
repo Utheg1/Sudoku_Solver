@@ -1,0 +1,144 @@
+<html>
+<head>
+<title>main.cpp</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #b3ae60;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #cf8e6d;}
+.s4 { color: #bcbec4;}
+.s5 { color: #2aacb8;}
+.s6 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+main.cpp</font>
+</center></td></tr></table>
+<pre><span class="s0">#include </span><span class="s2">&lt;iostream&gt;</span>
+<span class="s3">using namespace </span><span class="s1">std</span><span class="s4">;</span>
+
+<span class="s3">constexpr int </span><span class="s1">SIZE </span><span class="s4">= </span><span class="s5">9</span><span class="s4">;</span>
+
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s6">// Print the Sudoku board exactly like the exam format</span>
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s3">void </span><span class="s1">printBoard</span><span class="s4">(</span><span class="s3">int </span><span class="s1">board</span><span class="s4">[</span><span class="s1">SIZE</span><span class="s4">][</span><span class="s1">SIZE</span><span class="s4">]) {</span>
+    <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">r </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">r </span><span class="s4">&lt; </span><span class="s1">SIZE</span><span class="s4">; </span><span class="s1">r</span><span class="s4">++) {</span>
+
+        <span class="s3">if </span><span class="s4">(</span><span class="s1">r </span><span class="s4">% </span><span class="s5">3 </span><span class="s4">== </span><span class="s5">0</span><span class="s4">)</span>
+            <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;+-------+-------+-------+</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+
+        <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">c </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">c </span><span class="s4">&lt; </span><span class="s1">SIZE</span><span class="s4">; </span><span class="s1">c</span><span class="s4">++) {</span>
+            <span class="s3">if </span><span class="s4">(</span><span class="s1">c </span><span class="s4">% </span><span class="s5">3 </span><span class="s4">== </span><span class="s5">0</span><span class="s4">) </span><span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;| &quot;</span><span class="s4">;</span>
+
+            <span class="s3">if </span><span class="s4">(</span><span class="s1">board</span><span class="s4">[</span><span class="s1">r</span><span class="s4">][</span><span class="s1">c</span><span class="s4">] == </span><span class="s5">0</span><span class="s4">)</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;. &quot;</span><span class="s4">;</span>
+            <span class="s3">else</span>
+                <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s1">board</span><span class="s4">[</span><span class="s1">r</span><span class="s4">][</span><span class="s1">c</span><span class="s4">] &lt;&lt; </span><span class="s2">&quot; &quot;</span><span class="s4">;</span>
+        <span class="s4">}</span>
+        <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;|</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+    <span class="s4">}</span>
+    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;+-------+-------+-------+</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s6">// Find an empty cell (0). Returns true if found.</span>
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s3">bool </span><span class="s1">findEmpty</span><span class="s4">(</span><span class="s3">int </span><span class="s1">board</span><span class="s4">[</span><span class="s1">SIZE</span><span class="s4">][</span><span class="s1">SIZE</span><span class="s4">], </span><span class="s3">int </span><span class="s4">&amp;</span><span class="s1">row</span><span class="s4">, </span><span class="s3">int </span><span class="s4">&amp;</span><span class="s1">col</span><span class="s4">) {</span>
+    <span class="s3">for </span><span class="s4">(</span><span class="s1">row </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">row </span><span class="s4">&lt; </span><span class="s1">SIZE</span><span class="s4">; </span><span class="s1">row</span><span class="s4">++)</span>
+        <span class="s3">for </span><span class="s4">(</span><span class="s1">col </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">col </span><span class="s4">&lt; </span><span class="s1">SIZE</span><span class="s4">; </span><span class="s1">col</span><span class="s4">++)</span>
+            <span class="s3">if </span><span class="s4">(</span><span class="s1">board</span><span class="s4">[</span><span class="s1">row</span><span class="s4">][</span><span class="s1">col</span><span class="s4">] == </span><span class="s5">0</span><span class="s4">)</span>
+                <span class="s3">return true</span><span class="s4">;</span>
+    <span class="s3">return false</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s6">// Check if placing num in board[row][col] is valid</span>
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s3">bool </span><span class="s1">isSafe</span><span class="s4">(</span><span class="s3">int </span><span class="s1">board</span><span class="s4">[</span><span class="s1">SIZE</span><span class="s4">][</span><span class="s1">SIZE</span><span class="s4">], </span><span class="s3">int </span><span class="s1">row</span><span class="s4">, </span><span class="s3">int </span><span class="s1">col</span><span class="s4">, </span><span class="s3">int </span><span class="s1">num</span><span class="s4">) {</span>
+
+    <span class="s6">// Row check</span>
+    <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">c </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">c </span><span class="s4">&lt; </span><span class="s1">SIZE</span><span class="s4">; </span><span class="s1">c</span><span class="s4">++)</span>
+        <span class="s3">if </span><span class="s4">(</span><span class="s1">board</span><span class="s4">[</span><span class="s1">row</span><span class="s4">][</span><span class="s1">c</span><span class="s4">] == </span><span class="s1">num</span><span class="s4">) </span><span class="s3">return false</span><span class="s4">;</span>
+
+    <span class="s6">// Column check</span>
+    <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">r </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">r </span><span class="s4">&lt; </span><span class="s1">SIZE</span><span class="s4">; </span><span class="s1">r</span><span class="s4">++)</span>
+        <span class="s3">if </span><span class="s4">(</span><span class="s1">board</span><span class="s4">[</span><span class="s1">r</span><span class="s4">][</span><span class="s1">col</span><span class="s4">] == </span><span class="s1">num</span><span class="s4">) </span><span class="s3">return false</span><span class="s4">;</span>
+
+    <span class="s6">// 3x3 box</span>
+    <span class="s3">int </span><span class="s1">boxRow </span><span class="s4">= </span><span class="s1">row </span><span class="s4">- </span><span class="s1">row </span><span class="s4">% </span><span class="s5">3</span><span class="s4">;</span>
+    <span class="s3">int </span><span class="s1">boxCol </span><span class="s4">= </span><span class="s1">col </span><span class="s4">- </span><span class="s1">col </span><span class="s4">% </span><span class="s5">3</span><span class="s4">;</span>
+
+    <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">r </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">r </span><span class="s4">&lt; </span><span class="s5">3</span><span class="s4">; </span><span class="s1">r</span><span class="s4">++)</span>
+        <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">c </span><span class="s4">= </span><span class="s5">0</span><span class="s4">; </span><span class="s1">c </span><span class="s4">&lt; </span><span class="s5">3</span><span class="s4">; </span><span class="s1">c</span><span class="s4">++)</span>
+            <span class="s3">if </span><span class="s4">(</span><span class="s1">board</span><span class="s4">[</span><span class="s1">boxRow </span><span class="s4">+ </span><span class="s1">r</span><span class="s4">][</span><span class="s1">boxCol </span><span class="s4">+ </span><span class="s1">c</span><span class="s4">] == </span><span class="s1">num</span><span class="s4">)</span>
+                <span class="s3">return false</span><span class="s4">;</span>
+
+    <span class="s3">return true</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s6">// Recursive backtracking Sudoku solver</span>
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s3">bool </span><span class="s1">solveSudoku</span><span class="s4">(</span><span class="s3">int </span><span class="s1">board</span><span class="s4">[</span><span class="s1">SIZE</span><span class="s4">][</span><span class="s1">SIZE</span><span class="s4">]) {</span>
+
+    <span class="s3">int </span><span class="s1">row</span><span class="s4">, </span><span class="s1">col</span><span class="s4">;</span>
+
+    <span class="s3">if </span><span class="s4">(!</span><span class="s1">findEmpty</span><span class="s4">(</span><span class="s1">board</span><span class="s4">, </span><span class="s1">row</span><span class="s4">, </span><span class="s1">col</span><span class="s4">))</span>
+        <span class="s3">return true</span><span class="s4">;   </span><span class="s6">// solved</span>
+
+    <span class="s3">for </span><span class="s4">(</span><span class="s3">int </span><span class="s1">num </span><span class="s4">= </span><span class="s5">1</span><span class="s4">; </span><span class="s1">num </span><span class="s4">&lt;= </span><span class="s5">9</span><span class="s4">; </span><span class="s1">num</span><span class="s4">++) {</span>
+
+        <span class="s3">if </span><span class="s4">(</span><span class="s1">isSafe</span><span class="s4">(</span><span class="s1">board</span><span class="s4">, </span><span class="s1">row</span><span class="s4">, </span><span class="s1">col</span><span class="s4">, </span><span class="s1">num</span><span class="s4">)) {</span>
+            <span class="s1">board</span><span class="s4">[</span><span class="s1">row</span><span class="s4">][</span><span class="s1">col</span><span class="s4">] = </span><span class="s1">num</span><span class="s4">;</span>
+
+            <span class="s3">if </span><span class="s4">(</span><span class="s1">solveSudoku</span><span class="s4">(</span><span class="s1">board</span><span class="s4">))</span>
+                <span class="s3">return true</span><span class="s4">;</span>
+
+            <span class="s1">board</span><span class="s4">[</span><span class="s1">row</span><span class="s4">][</span><span class="s1">col</span><span class="s4">] = </span><span class="s5">0</span><span class="s4">;  </span><span class="s6">// undo</span>
+        <span class="s4">}</span>
+    <span class="s4">}</span>
+    <span class="s3">return false</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s6">// Main</span>
+<span class="s6">// ---------------------------------------------------------</span>
+<span class="s3">int </span><span class="s1">main</span><span class="s4">() {</span>
+    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;CS-232 Exam: Sudoku Solver</span><span class="s3">\n\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+
+    <span class="s6">// ---------------------------------------------------------</span>
+    <span class="s6">// EXACT unsolved puzzle from your Exam 5 prompt PDF</span>
+    <span class="s6">// (Dots in PDF correspond to 0 here)</span>
+    <span class="s6">// ---------------------------------------------------------</span>
+    <span class="s3">int </span><span class="s1">board</span><span class="s4">[</span><span class="s1">SIZE</span><span class="s4">][</span><span class="s1">SIZE</span><span class="s4">] = {</span>
+        <span class="s4">{</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">2</span><span class="s4">,</span><span class="s5">6</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">7</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">1</span><span class="s4">},</span>
+        <span class="s4">{</span><span class="s5">6</span><span class="s4">,</span><span class="s5">8</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">7</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">9</span><span class="s4">,</span><span class="s5">0</span><span class="s4">},</span>
+        <span class="s4">{</span><span class="s5">1</span><span class="s4">,</span><span class="s5">9</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">4</span><span class="s4">, </span><span class="s5">5</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">},</span>
+
+        <span class="s4">{</span><span class="s5">8</span><span class="s4">,</span><span class="s5">2</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">1</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">4</span><span class="s4">,</span><span class="s5">0</span><span class="s4">},</span>
+        <span class="s4">{</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">4</span><span class="s4">, </span><span class="s5">6</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">2</span><span class="s4">, </span><span class="s5">9</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">},</span>
+        <span class="s4">{</span><span class="s5">0</span><span class="s4">,</span><span class="s5">5</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">3</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">2</span><span class="s4">,</span><span class="s5">8</span><span class="s4">},</span>
+
+        <span class="s4">{</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">9</span><span class="s4">, </span><span class="s5">3</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">7</span><span class="s4">,</span><span class="s5">4</span><span class="s4">},</span>
+        <span class="s4">{</span><span class="s5">0</span><span class="s4">,</span><span class="s5">4</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">5</span><span class="s4">,</span><span class="s5">0</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">3</span><span class="s4">,</span><span class="s5">6</span><span class="s4">},</span>
+        <span class="s4">{</span><span class="s5">7</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">3</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">1</span><span class="s4">,</span><span class="s5">8</span><span class="s4">, </span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">,</span><span class="s5">0</span><span class="s4">}</span>
+    <span class="s4">};</span>
+
+    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;Unsolved puzzle:</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+    <span class="s1">printBoard</span><span class="s4">(</span><span class="s1">board</span><span class="s4">);</span>
+    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+
+    <span class="s1">solveSudoku</span><span class="s4">(</span><span class="s1">board</span><span class="s4">);</span>
+
+    <span class="s1">cout </span><span class="s4">&lt;&lt; </span><span class="s2">&quot;Solved puzzle:</span><span class="s3">\n</span><span class="s2">&quot;</span><span class="s4">;</span>
+    <span class="s1">printBoard</span><span class="s4">(</span><span class="s1">board</span><span class="s4">);</span>
+
+    <span class="s3">return </span><span class="s5">0</span><span class="s4">;</span>
+<span class="s4">}</span></pre>
+</body>
+</html>
